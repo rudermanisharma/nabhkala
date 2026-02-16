@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nabhkala Group</title>
+
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#004e92">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <meta property="og:title" content="Nabhkala Group - Finance, Digital & Astrology Services">
+    <meta property="og:description" content="One-stop solution for GST, ITR, Aadhaar/PAN services, and Astrology predictions. Get your free consultation today!">
+    <meta property="og:type" content="website">
+
+    <style>
+        /* --- 1. GENERAL SETUP & SCROLLBAR --- */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            /* UPDATED FONT FAMILY: Helvetica is now first */
+            font-family: 'Helvetica', 'Segoe UI', Roboto, Arial, sans-serif;
+            overflow: hidden;
+            background-color: #000;
+        }
+
+        /* Custom Dark Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { background: #444; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #666; }
+
+        .container {
+            display: flex;
+            width: 100%;
+            height: 100%; 
+            padding-bottom: 40px; 
+            box-sizing: border-box; 
+            position: relative;
+            z-index: 2;
+        }
+
+        /* --- 2. PARTICLES BACKGROUND --- */
+        #particleCanvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 1; 
+            pointer-events: none;
+        }
+
+        /* --- 3. SPLIT SECTIONS --- */
+        .split {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            padding: 20px;
+            text-decoration: none;
+        }
+        .split:hover { flex: 1.5; }
+
+        /* Gradients */
+        .digital { background: linear-gradient(135deg, #FF416C, #FF4B2B); }
+        .finance { background: linear-gradient(135deg, #1e3c72, #2a5298); }
+        .astrology { background: linear-gradient(135deg, #6a11cb, #2575fc); }
+
+        /* --- 4. BRANDING & TEXT --- */
+        .brand-title {
+            position: absolute;
+            top: 30px; left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 12px 40px;
+            border-radius: 12px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        h1 { font-size: 2rem; margin: 10px 0; text-transform: uppercase; letter-spacing: 1px; }
+
+        .typewriter-container {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            opacity: 0.9;
+            min-height: 1.5em;
+            font-weight: 500;
+            color: rgba(255,255,255,0.9);
+        }
+        .cursor { display: inline-block; width: 2px; background-color: white; animation: blink 1s infinite; }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+        .offer-text {
+            background: rgba(255, 215, 0, 0.2);
+            border: 1px dashed #ffd700;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+            max-width: 85%;
+            position: relative; z-index: 20;
+        }
+
+        /* --- 5. ICONS & ANIMATIONS --- */
+        .split > i.main-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            opacity: 0.9;
+            transition: transform 0.5s ease;
+        }
+
+        .zodiac-icon {
+            width: 96px; height: 96px;
+            color: #00f6ff;
+            margin-bottom: 20px;
+            animation: neonPulse 3s ease-in-out infinite alternate;
+        }
+        .zodiac-icon svg { width: 100%; height: 100%; }
+        .zodiac-wheel { transform-origin: 50% 50%; animation: zodiacSpin 40s linear infinite; }
+        .zodiac-wheel text { font-size: 16px; text-anchor: middle; dominant-baseline: middle; fill: currentColor; }
+        @keyframes zodiacSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes neonPulse {
+            from { filter: drop-shadow(0 0 6px currentColor) drop-shadow(0 0 12px currentColor); }
+            to { filter: drop-shadow(0 0 14px currentColor) drop-shadow(0 0 28px currentColor); }
+        }
+
+        /* --- 6. SOCIALS & PULSING DOT --- */
+        .side-socials {
+            display: flex; gap: 20px; margin-bottom: 20px; position: relative; z-index: 20;
+        }
+        .side-socials a {
+            color: white; font-size: 1.5rem; opacity: 0.9; transition: 0.3s; position: relative;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .side-socials a:hover { opacity: 1; transform: translateY(-3px); }
+
+        .online-pulse::after {
+            content: '';
+            position: absolute;
+            top: -2px; right: -2px;
+            width: 10px; height: 10px;
+            background-color: #25d366;
+            border-radius: 50%;
+            border: 2px solid #fff;
+            animation: pulseDot 2s infinite;
+        }
+        @keyframes pulseDot {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(37, 211, 102, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        /* --- 7. BUTTONS --- */
+        .btn-group {
+            display: flex; flex-direction: column; gap: 10px;
+            width: 80%; max-width: 200px; position: relative; z-index: 20;
+        }
+        .btn {
+            padding: 12px; border: 2px solid white;
+            text-transform: uppercase; font-size: 0.75rem; font-weight: bold;
+            background: rgba(255,255,255,0.1); color: white; cursor: pointer;
+            text-decoration: none; transition: 0.3s;
+        }
+        .btn:hover { background: white; color: #333; }
+        .btn-secondary { background: transparent; border-color: rgba(255,255,255,0.4); }
+
+        /* --- 8. NEWS TICKER --- */
+        .news-ticker {
+            position: fixed; bottom: 0; left: 0;
+            width: 100%; height: 40px;
+            background: rgba(0, 0, 0, 0.85);
+            color: #fff;
+            display: flex; align-items: center;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            z-index: 500;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            backdrop-filter: blur(5px);
+            overflow: hidden;
+        }
+        .ticker-content {
+            display: inline-block;
+            padding-left: 100%;
+            animation: tickerMove 25s linear infinite;
+        }
+        @keyframes tickerMove {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-100%, 0, 0); }
+        }
+
+        /* --- 9. MODALS & FORMS --- */
+        .modal {
+            display: none; position: fixed; z-index: 2000;
+            left: 0; top: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.85); backdrop-filter: blur(8px);
+            justify-content: center; align-items: center;
+        }
+        .modal-content {
+            background: white; padding: 40px; border-radius: 15px;
+            width: 90%; max-width: 400px; text-align: center; color: #333; position: relative;
+        }
+        .close-modal {
+            position: absolute; top: 15px; right: 20px;
+            font-size: 1.5rem; cursor: pointer; color: #999;
+        }
+        .contact-info { margin: 25px 0; text-align: left; }
+        .contact-info div { margin-bottom: 12px; font-size: 1rem; border-bottom: 1px solid #eee; padding-bottom: 8px; }
+        .contact-info i { color: #FF4B2B; margin-right: 12px; width: 20px; }
+        .contact-info a { color: #333; text-decoration: none; font-weight: bold; }
+
+        /* Form Inputs */
+        input {
+            width: 100%; padding: 12px; margin-bottom: 10px;
+            border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box;
+            font-family: inherit; font-size: 0.9rem;
+        }
+        .submit-btn {
+            width: 100%; padding: 12px;
+            color: white; border: none; border-radius: 6px;
+            font-weight: bold; cursor: pointer;
+            transition: 0.3s;
+        }
+        /* Button colors per section */
+        .btn-digital { background: linear-gradient(135deg, #FF416C, #FF4B2B); }
+        .btn-astro { background: linear-gradient(135deg, #6a11cb, #2575fc); }
+        .btn-finance { background: linear-gradient(135deg, #1e3c72, #2a5298); }
+
+        @media (max-width: 768px) {
+            body { overflow: auto; }
+            .container { flex-direction: column; padding-bottom: 40px; }
+            .split { min-height: 70vh; padding: 100px 20px; }
+            .brand-title { font-size: 1.1rem; width: 80%; text-align: center; }
+            .typewriter-container { min-height: 3em; }
+        }
+    </style>
+</head>
+
+<body>
+
+<canvas id="particleCanvas"></canvas>
+
+<div class="brand-title">Nabhkala Group</div>
+
+<div class="container">
+
+    <div class="split digital">
+        <i class="fas fa-fingerprint main-icon"></i>
+        <h1>Digital Services</h1>
+        <div class="typewriter-container">
+            <span id="typewriter-digital"></span><span class="cursor">|</span>
+        </div>
+        <div class="side-socials">
+            <a href="https://www.facebook.com/profile.php?id=61583973093869" target="_blank"><i class="fab fa-facebook"></i></a>
+            <a href="https://wa.me/917404210740" target="_blank" class="online-pulse"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <div class="btn-group">
+            <a href="https://digital.nabhkala.com" class="btn">Explore Services</a>
+            <div class="btn btn-secondary" onclick="openModal('digitalModal')">Contact Us</div>
+        </div>
+    </div>
+
+    <div class="split astrology">
+        <div class="zodiac-icon">
+            <svg viewBox="0 0 200 200">
+                <circle cx="100" cy="100" r="95" fill="none" stroke="currentColor" stroke-width="3"/>
+                <circle cx="100" cy="100" r="38" fill="none" stroke="currentColor" stroke-width="2" opacity="0.6"/>
+                <g class="zodiac-wheel">
+                    <text x="100" y="18">♈</text><text x="150" y="38">♉</text><text x="176" y="92">♊</text><text x="158" y="145">♋</text><text x="110" y="178">♌</text><text x="90" y="178">♍</text><text x="42" y="145">♎</text><text x="24" y="92">♏</text><text x="50" y="38">♐</text><text x="90" y="26">♑</text><text x="110" y="26">♒</text><text x="150" y="62">♓</text>
+                </g>
+                <circle cx="100" cy="100" r="18" fill="currentColor" opacity="0.15"/>
+                <path d="M100 82 A18 18 0 1 0 100 118 A10 18 0 1 1 100 82" fill="currentColor" opacity="0.9"/>
+            </svg>
+        </div>
+        <h1>Astrology Services</h1>
+        <div class="offer-text">✨ <strong>Exclusive Invitation:</strong> Free first consultation to unlock your destiny.</div>
+        <div class="typewriter-container">
+            <span id="typewriter-astro"></span><span class="cursor">|</span>
+        </div>
+        <div class="side-socials">
+            <a href="https://www.facebook.com/profile.php?id=61583973093869" target="_blank"><i class="fab fa-facebook"></i></a>
+            <a href="https://wa.me/917404210740" target="_blank" class="online-pulse"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <div class="btn-group">
+            <a href="https://astrology.nabhkala.com" class="btn">Explore Services</a>
+            <div class="btn btn-secondary" onclick="openModal('astroModal')">Contact Us</div>
+        </div>
+    </div>
+
+    <div class="split finance">
+        <i class="fas fa-file-invoice-dollar main-icon"></i>
+        <h1>Financial Services</h1>
+        <div class="typewriter-container">
+            <span id="typewriter-finance"></span><span class="cursor">|</span>
+        </div>
+        <div class="side-socials">
+            <a href="https://www.facebook.com/profile.php?id=61583973093869" target="_blank"><i class="fab fa-facebook"></i></a>
+            <a href="https://wa.me/919999719939" target="_blank" class="online-pulse"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <div class="btn-group">
+            <a href="https://finance.nabhkala.com" class="btn">Explore Services</a>
+            <div class="btn btn-secondary" onclick="openModal('financeModal')">Contact Us</div>
+        </div>
+    </div>
+
+</div>
+
+<div class="news-ticker">
+    <div class="ticker-content">
+        📢 <strong>Latest Updates:</strong> GST Return Filing Due Date Approaching | ✨ <strong>Astrology Offer:</strong> First Consultation is completely FREE! | 💻 <strong>Digital Services:</strong> Instant Aadhaar & PAN Card Corrections Available. | 📞 <strong>Contact Us:</strong> We are Online and Ready to Help!
+    </div>
+</div>
+
+<div id="digitalModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal('digitalModal')">&times;</span>
+        <h2 style="color:#FF4B2B">Digital Support</h2>
+        <form name="submit-to-google-sheet" onsubmit="submitForm(event, 'Digital', 'btn-submit-dig')">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="tel" name="phone" placeholder="Phone Number" required>
+            <button type="submit" id="btn-submit-dig" class="submit-btn btn-digital">Request Callback</button>
+        </form>
+        <div style="border-top: 1px solid #eee; margin: 20px 0;"></div>
+        <div class="contact-info">
+            <div><i class="fas fa-phone"></i> +91 74042 10740</div>
+            <div><i class="fab fa-whatsapp"></i> <a href="https://wa.me/917404210740" target="_blank">Chat Now</a></div>
+        </div>
+    </div>
+</div>
+
+<div id="astroModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal('astroModal')">&times;</span>
+        <h2 style="color:#6a11cb">Free Consultation</h2>
+        <form name="submit-to-google-sheet" onsubmit="submitForm(event, 'Astrology', 'btn-submit-astro')">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="tel" name="phone" placeholder="Phone Number" required>
+            <button type="submit" id="btn-submit-astro" class="submit-btn btn-astro">Claim Free Session</button>
+        </form>
+        <div style="border-top: 1px solid #eee; margin: 20px 0;"></div>
+        <div class="contact-info">
+            <div><i class="fas fa-phone"></i> +91 74042 10740</div>
+            <div><i class="fab fa-whatsapp"></i> <a href="https://wa.me/917404210740" target="_blank">WhatsApp Chat</a></div>
+        </div>
+    </div>
+</div>
+
+<div id="financeModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal('financeModal')">&times;</span>
+        <h2 style="color:#1e3c72">Finance Support</h2>
+        <form name="submit-to-google-sheet" onsubmit="submitForm(event, 'Financial', 'btn-submit-fin')">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="tel" name="phone" placeholder="Phone Number" required>
+            <button type="submit" id="btn-submit-fin" class="submit-btn btn-finance">Talk to Expert</button>
+        </form>
+        <div style="border-top: 1px solid #eee; margin: 20px 0;"></div>
+        <div class="contact-info">
+            <div><i class="fas fa-phone"></i> +91 99997 19939</div>
+            <div><i class="fab fa-whatsapp"></i> <a href="https://wa.me/919999719939" target="_blank">Finance WhatsApp</a></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // --- GOOGLE WEB APP URL ---
+    const scriptURL = 'https://script.google.com/a/macros/nabhkala.com/s/AKfycbz-dDSKUWWmMnn8P9DXOJcZxtJPadC74peHsPWNYsBTVr_pEFXkv6OWP6Wlp7bYpsgDTQ/exec'; 
+
+    function submitForm(e, serviceType, btnId) {
+        e.preventDefault();
+        const form = e.target;
+        const btn = document.getElementById(btnId);
+        const originalText = btn.innerHTML;
+
+        // Show Loading State
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+        btn.disabled = true;
+
+        // Create form data object
+        const formData = new FormData(form);
+        formData.append('service', serviceType); // Tells sheet which tab to use
+
+        fetch(scriptURL, { method: 'POST', body: formData })
+            .then(response => {
+                alert("Thank you! Your details have been sent. We will contact you shortly.");
+                form.reset();
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                // Close modal after success
+                e.target.closest('.modal').style.display = 'none';
+            })
+            .catch(error => {
+                console.error('Error!', error.message);
+                alert("Something went wrong. Please try contacting us via WhatsApp.");
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            });
+    }
+
+    // Modal Logic
+    function openModal(modalId) { document.getElementById(modalId).style.display = 'flex'; }
+    function closeModal(modalId) { document.getElementById(modalId).style.display = 'none'; }
+    window.onclick = function(event) { if (event.target.className === 'modal') { event.target.style.display = 'none'; } }
+
+    // Typewriter Logic
+    const typeWriter = (elementId, words, wait = 3000) => {
+        const txtElement = document.getElementById(elementId);
+        let wordIndex = 0;
+        let txt = '';
+        let isDeleting = false;
+        function type() {
+            const current = words[wordIndex % words.length];
+            if (isDeleting) txt = current.substring(0, txt.length - 1);
+            else txt = current.substring(0, txt.length + 1);
+            txtElement.innerHTML = txt;
+            let typeSpeed = 100;
+            if (isDeleting) typeSpeed /= 2;
+            if (!isDeleting && txt === current) { typeSpeed = wait; isDeleting = true; }
+            else if (isDeleting && txt === '') { isDeleting = false; wordIndex++; typeSpeed = 500; }
+            setTimeout(type, typeSpeed);
+        }
+        type();
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+        typeWriter('typewriter-digital', ['Aadhaar Services', 'PAN Card Updates', 'Digital Banking']);
+        typeWriter('typewriter-astro', ['Horoscope Reading', 'Kundli Matching', 'Unlock Your Destiny']);
+        typeWriter('typewriter-finance', ['GST Return Filing', 'ITR Filing', 'Bookkeeping Experts']);
+    });
+
+    // Particle Animation
+    const canvas = document.getElementById('particleCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    class Particle {
+        constructor() {
+            this.x = Math.random() * canvas.width;
+            this.y = Math.random() * canvas.height;
+            this.size = Math.random() * 2;
+            this.speedX = (Math.random() - 0.5) * 0.5;
+            this.speedY = (Math.random() - 0.5) * 0.5;
+            this.opacity = Math.random() * 0.8;
+        }
+        update() {
+            this.x += this.speedX; this.y += this.speedY;
+            if (this.x > canvas.width) this.x = 0; if (this.x < 0) this.x = canvas.width;
+            if (this.y > canvas.height) this.y = 0; if (this.y < 0) this.y = canvas.height;
+        }
+        draw() {
+            ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+            ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill();
+        }
+    }
+    function initParticles() { particles = []; for (let i = 0; i < 80; i++) particles.push(new Particle()); }
+    function animateParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = 0; i < particles.length; i++) { particles[i].update(); particles[i].draw(); }
+        requestAnimationFrame(animateParticles);
+    }
+    initParticles();
+    animateParticles();
+</script>
+
+</body>
+</html>
